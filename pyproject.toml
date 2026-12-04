@@ -1,0 +1,19 @@
+[project]
+name = "vulnscan"
+version = "0.1.0"
+description = "Black-box vulnerability scanner for websites you own"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Yassine" }]
+keywords = ["security", "scanner", "vulnerability", "web"]
+
+[project.scripts]
+vulnscan = "vulnscan.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vulnscan"]

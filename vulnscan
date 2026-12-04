@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run vulnscan from the checkout with no build step and no dependencies.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "${PYTHON:-python3}" -m vulnscan "$@"
